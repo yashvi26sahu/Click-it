@@ -1,0 +1,19 @@
+
+{
+    "name": "Click It! Vintage Booth",
+    "short_name": "Click It!",
+    "description": "Capture your favourite memories in a vintage photo booth.",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#2B0303",
+    "theme_color": "#2B0303",
+    "icons": [
+        {
+            "src": "./logo.jpg",
+            "type": "image/jpeg",
+            "purpose": "any"
+        }
+    ]
+}

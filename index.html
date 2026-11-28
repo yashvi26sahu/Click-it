@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#2B0303">
+    <meta name="description" content="Click It! Create beautiful vintage photo strips and make memories.">
+
+    <link rel="icon" href="logo.jpg">
+    <link rel="manifest" href="manifest.json">
+
+    <title>Click It! Vintage Booth</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Make some Memories! Have some fun!</h1>
+
+    <main class="booth">
+
+        <div class="pic">
+
+            <videoid="video" autoplay playsinline muted><video>
+
+            <div id="countdown"></div>
+            <div id="flash"></div>
+
+        </div>
+
+        <div class="view">
+
+            <button type="button" id="capture-btn" disabled>
+                Starting Camera...
+            </button>
+
+            <div id="result"></div>
+
+            <p id="status" role="status">
+                Please allow camera access.
+            </p>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

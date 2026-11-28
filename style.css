@@ -1,0 +1,213 @@
+
+/* Universal reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #2B0303;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: #C0C0C0;
+
+    padding: 40px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-height: 100vh;
+}
+
+/* Main heading */
+h1 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    color: #F7F1E5;
+}
+
+/* Photo booth container */
+.booth {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+
+    gap: 2rem;
+    padding: 1.5rem;
+
+    background-color: #420808eb;
+
+    border-radius: 12px;
+    border: 3px solid #F7F1E5;
+
+    max-width: 850px;
+    width: 100%;
+}
+
+/* Camera area */
+.pic {
+    position: relative;
+    overflow: hidden;
+
+    width: 100%;
+    max-width: 360px;
+
+    aspect-ratio: 3 / 4;
+
+    border-radius: 10px;
+    background-color: #000;
+}
+
+/* Camera video */
+#video {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transform: scaleX(-1);
+}
+
+/* Countdown */
+#countdown {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-size: 5rem;
+    font-weight: bold;
+
+    color: #F7F1E5;
+
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+
+    pointer-events: none;
+}
+
+/* Camera flash */
+#flash {
+    position: absolute;
+    inset: 0;
+
+    background-color: white;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.2s ease-out;
+}
+
+/* Buttons and result section */
+.view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 1.2rem;
+
+    width: 100%;
+    max-width: 300px;
+}
+
+/* Capture button */
+#capture-btn,
+.download-btn,
+#retake-btn {
+    padding: 14px 28px;
+
+    font-size: 1.1rem;
+    font-family: inherit;
+    font-weight: bold;
+
+    background-color: #C0C0C0;
+    color: #2B0303;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+#capture-btn:hover,
+.download-btn:hover,
+#retake-btn:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+#capture-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Result section */
+#result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+    width: 100%;
+}
+
+/* Photo strip preview */
+#result img {
+    display: block;
+
+    width: min(230px, 100%);
+    height: auto;
+
+    border-radius: 4px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+/* Status message */
+#status {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #F7F1E5;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+
+    body {
+        padding: 25px 12px;
+    }
+
+    .booth {
+        padding: 1rem;
+        gap: 1.5rem;
+    }
+
+    .pic {
+        max-width: 100%;
+    }
+
+    .view {
+        max-width: 100%;
+    }
+
+    #countdown {
+        font-size: 4rem;
+    }
+
+    #capture-btn,
+    .download-btn,
+    #retake-btn {
+        width: 100%;
+        max-width: 280px;
+    }
+}
