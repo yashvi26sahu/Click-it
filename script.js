@@ -13,6 +13,10 @@ let isCapturing = false;
 
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
+
+if (!video) {
+    throw new Error("Video element not found. Check index.html.");
+}
 // Start camera
 async function startCamera() {
     captureBtn.disabled = true;
