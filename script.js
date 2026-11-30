@@ -17,6 +17,7 @@ const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 if (!video) {
     throw new Error("Video element not found. Check index.html.");
 }
+
 // Start camera
 async function startCamera() {
     captureBtn.disabled = true;
@@ -28,7 +29,12 @@ async function startCamera() {
         }
 
         cameraStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: "user" },
+            video: {
+                facingMode: "user",
+                width: { ideal: 1920 },
+                height: { ideal: 1080 },
+                frameRate: { ideal: 30 }
+            },
             audio: false
         });
 
@@ -55,6 +61,7 @@ async function startCamera() {
 }
 
 // Apply vintage filter to captured frame
+
 function vintageFrame() {
     if (!cameraReady || !video.videoWidth || !video.videoHeight) {
         throw new Error("Camera is not ready.");
@@ -66,23 +73,28 @@ function vintageFrame() {
 
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
+    // Mirror camera image
     ctx.translate(canvas.width, 0);
     ctx.scale(-1, 1);
-    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
+    // Warm, muted vintage filter
+    ctx.filter = "sepia(25%) saturate(110%) contrast(108%) brightness(92%)";
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    ctx.filter = "none";
+
+    // Subtle neutral film grain
     const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
     const data = imageData.data;
-
     for (let i = 0; i < data.length; i += 4) {
-        const grain = (Math.random() - 0.5) * 28;
-        data[i] = data[i] * 1.10 + 12 + grain;
-        data[i + 1] = data[i + 1] * 1.03 + 8 + grain;
-        data[i + 2] = data[i + 2] * 0.88 + 14 + grain;
+        const grain = (Math.random() - 0.5) * 8;
+        data[i] += grain;
+        data[i + 1] += grain;
+        data[i + 2] += grain;
     }
-
     ctx.putImageData(imageData, 0, 0);
     return canvas;
 }
+
 
 // Create camera flash effect
 async function cameraFlash() {
@@ -138,29 +150,42 @@ function buildStrip(frames) {
     captureBtn.style.display = "none";
 
     const stripCanvas = document.createElement("canvas");
-    const photoW = 300;
-    const photoH = 225;
-    const sideMargin = 38;
-    const gap = 24;
-    const footerH = 65;
+    const photoW = 900;
+    const photoH = 675;
+    const sideMargin = 114;
+    const gap = 72;
+    const footerH = 195;
 
     stripCanvas.width = photoW + sideMargin * 2;
     stripCanvas.height = photoH * 4 + gap * 5 + footerH;
 
     const ctx = stripCanvas.getContext("2d");
 
-    ctx.fillStyle = "#1a1614";
+    // Metallic silver-grey film background
+    const filmGradient = ctx.createLinearGradient(
+        0, 0, stripCanvas.width, stripCanvas.height
+    );
+
+    filmGradient.addColorStop(0, "#D8D8D8");
+    filmGradient.addColorStop(0.2, "#929292");
+    filmGradient.addColorStop(0.45, "#C5C5C5");
+    filmGradient.addColorStop(0.7, "#858585");
+    filmGradient.addColorStop(1, "#DADADA");
+
+    ctx.fillStyle = filmGradient;
     ctx.fillRect(0, 0, stripCanvas.width, stripCanvas.height);
+    
 
-    // Draw film holes
-    ctx.fillStyle = "#2B0303";
+    // Draw silver film sprocket holes
+    ctx.fillStyle = "#F5F3F0";
 
-    for (let holeY = 14; holeY < stripCanvas.height - 14; holeY += 28) {
+    for (let holeY = 24; holeY < stripCanvas.height - 24; holeY += 60) {
         ctx.beginPath();
-        ctx.roundRect(10, holeY, 12, 16, 3);
-        ctx.roundRect(stripCanvas.width - 22, holeY, 12, 16, 3);
+        ctx.roundRect(28, holeY, 42, 30, 6);
+        ctx.roundRect(stripCanvas.width - 70, holeY, 42, 30, 6);
         ctx.fill();
     }
+
 
     // Add captured photos
     frames.forEach((frame, index) => {
@@ -168,8 +193,8 @@ function buildStrip(frames) {
 
         ctx.drawImage(frame, sideMargin, y, photoW, photoH);
 
-        ctx.fillStyle = "#ff8c42";
-        ctx.font = "bold 11px monospace";
+        ctx.fillStyle = "#393633";
+        ctx.font = "bold 33px monospace";
         ctx.textAlign = "left";
         ctx.fillText(`0${index + 1}A  ▸`, sideMargin, y - 6);
     });
@@ -181,8 +206,8 @@ function buildStrip(frames) {
     const year = String(today.getFullYear()).slice(-2);
     const dateStamp = `${day} . ${month} . ${year}  ♥`;
 
-    ctx.fillStyle = "#ff8c42";
-    ctx.font = "bold 15px monospace";
+    ctx.fillStyle = "#393633";
+    ctx.font = "bold 45px monospace";
     ctx.textAlign = "center";
     ctx.fillText(dateStamp, stripCanvas.width / 2, stripCanvas.height - 26);
 
